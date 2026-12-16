@@ -27,4 +27,10 @@ databases:
     plan: free
     region: singapore
     postgresMajorVersion: '18'
-    ipAllowList: []
+    ipAllowList:
+      - source: 216.24.60.108/32
+        description: Render MCP verification
+      - source: 216.24.60.109/32
+        description: Render MCP verification
+      - source: 216.24.60.110/32
+        description: Render MCP verification

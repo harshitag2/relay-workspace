@@ -17,6 +17,7 @@ from starlette.routing import Mount, Route
 
 from .app import create_app
 from .voice_gateway import create_gateway
+from .cloud_credentials import CloudVoiceTransport, ENVELOPE_ENV
 
 ROOT = Path(__file__).resolve().parent.parent
 COOKIE = '__Host-relay_session'
@@ -105,9 +106,14 @@ def create_hosted_app(db_path=None, public_url=None, password=None, session_secr
     async def logo(request):
         return FileResponse(ROOT / 'static/relay-mark.svg', media_type='image/svg+xml')
 
+    async def connection_key(request):
+        return JSONResponse(hosted.state.voice_transport.public_document())
+
     @asynccontextmanager
     async def lifespan(app):
         async with operator.router.lifespan_context(operator):
+            hosted.state.voice_transport = CloudVoiceTransport(operator.state.store,secret,origin)
+            hosted.state.voice_transport.apply(os.getenv(ENVELOPE_ENV,''))
             async with gateway.router.lifespan_context(gateway):
                 yield
 
@@ -115,6 +121,7 @@ def create_hosted_app(db_path=None, public_url=None, password=None, session_secr
         Route('/health', health), Route('/login', login, methods=['GET', 'POST']),
         Route('/logout', logout, methods=['POST']),
         Route('/static/login.css', login_css), Route('/static/relay-mark.svg', logo),
+        Route('/api/voice/connection-key', connection_key, methods=['GET']),
         Route('/vapi/webhook', gateway, methods=['POST']), Mount('/', operator),
     ])
 
@@ -125,7 +132,7 @@ def create_hosted_app(db_path=None, public_url=None, password=None, session_secr
             return RedirectResponse(origin + path, status_code=307)
         if request.method not in {'GET', 'HEAD', 'OPTIONS'} and not webhook and request.headers.get('origin') != origin:
             return JSONResponse({'detail': 'Use this Relay site to make changes.'}, status_code=403)
-        public = path in {'/login', '/health', '/static/login.css', '/static/relay-mark.svg'} or webhook
+        public = path in {'/login', '/health', '/static/login.css', '/static/relay-mark.svg'} or (path=='/api/voice/connection-key' and request.method=='GET') or webhook
         if not public and not authenticated(request):
             response = JSONResponse({'detail': 'Sign in to Relay.'}, status_code=401) if path.startswith('/api') else RedirectResponse('/login', status_code=303)
         else:
