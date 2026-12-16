@@ -36,6 +36,28 @@ def test_email_does_not_guess_missing_or_invalid_domain(spoken):
     assert email_address(spoken) is None
 
 
+@pytest.mark.parametrize('text',[
+    'Email ananya@example.com. Please have a human review the scope with me.',
+    'ananya@example.com. Thanks',
+    'ananya@example.com please call me',
+    'ananya at example dot com please call me',
+    'ananya at example dot com. Thanks',
+])
+def test_email_formatter_does_not_join_following_prose_into_the_domain(text):
+    assert email_address(text) is None
+
+
+def test_literal_contact_with_following_sentence_remains_grounded_and_confirmable():
+    messages=conversation('Email harshit@example.com. Please have a human review the scope with me.')
+    result=process_conversation(messages)
+    assert result['facts']['email']=={'value':'harshit@example.com','evidence':'harshit@example.com'}
+    assert result['voice_intake']['contact_confirmed'] and result['voice_intake']['complete']
+
+
+def test_explicit_spaced_address_symbols_still_work():
+    assert email_address('jane . doe @ example . com')=='jane.doe@example.com'
+
+
 @pytest.mark.parametrize("spoken,expected",[("9 8 7 6 5 4 3 2 1 0","9876543210"),
     ("nine eight seven six five four three two one zero","9876543210"),
     ("My phone number is plus nine one nine eight seven six five four three two one zero","+919876543210"),

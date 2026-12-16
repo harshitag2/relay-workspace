@@ -12,9 +12,17 @@ def email_address(text):
     candidate = re.sub(r"^(?:no[, ]+)?(?:(?:my\s+)?e-?mail(?:\s+address)?\s*(?:is|:)?\s*|it(?:'s| is)\s+)", "", candidate, flags=re.I)
     if EMAIL.fullmatch(candidate):
         return candidate
+    # A sentence-ending period is not a spoken domain separator. Leave the
+    # ordinary address extractor's exact match intact instead of joining prose.
+    if re.search(r"(?<!\s)\.\s+\S", candidate):
+        return None
     for pattern, symbol in [(r"\bat(?:\s+the\s+rate)?\b", "@"), (r"\bdot\b", "."),
                             (r"\bunderscore\b", "_"), (r"\b(?:dash|hyphen)\b", "-"), (r"\bplus\b", "+")]:
         candidate = re.sub(pattern, symbol, candidate, flags=re.I)
+    # Remove spacing around explicit address symbols, never merge whole words
+    # such as "com please call me" into an invented domain suffix.
+    if re.search(r"[A-Za-z0-9]\s+[A-Za-z0-9]", candidate):
+        return None
     candidate = re.sub(r"\s+", "", candidate)
     return candidate if EMAIL.fullmatch(candidate) else None
 
