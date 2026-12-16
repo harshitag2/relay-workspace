@@ -1,0 +1,8 @@
+{
+  "packages": {
+    "@vapi-ai/web": "3.1.1",
+    "@daily-co/daily-js": "0.94.0",
+    "events": "3.3.0"
+  },
+  "sha256": "c79275c575036a79bf84bba5da02f80d53e30fe281b323b09eae6b8ad0c9edb4"
+}

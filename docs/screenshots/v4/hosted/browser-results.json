@@ -1,0 +1,17 @@
+{
+  "passed": 9,
+  "checks": [
+    "Anonymous dashboard redirects to sign-in and lead API rejects access",
+    "Incorrect password shows a clear error",
+    "Real HTTPS sign-in issues a Secure HttpOnly Strict session and opens the workspace",
+    "Authenticated operator can capture an enquiry",
+    "Foreign-origin authenticated writes are rejected",
+    "Unconfigured hosted voice stays disabled and starts no call",
+    "Captured enquiry survives a process restart on the same database",
+    "Sign out clears access",
+    "Sign-in fits a 390px mobile viewport"
+  ],
+  "errors": [],
+  "real_calls_placed": 0,
+  "transport": "local HTTPS with isolated database; no provider credentials"
+}

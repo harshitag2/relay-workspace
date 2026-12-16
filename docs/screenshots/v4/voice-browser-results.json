@@ -1,0 +1,24 @@
+{
+  "passed": 15,
+  "checks": [
+    "Direct phone route loads; no call or demo created on page load; outbound disabled",
+    "Explicit fictional report is loaded without dialing or automatically creating a lead",
+    "Attributed transcript, grounded budget, local score and source evidence rendered",
+    "Loading the sample twice is idempotent",
+    "Human review creates one Phone demo enquiry, preserves customer speech, and opens the existing drawer",
+    "Call and linked enquiry survive a page reload",
+    "Connection checklist distinguishes configuration from live verification; setup guide and assistant template available",
+    "Phone settings use existing light and dark themes",
+    "390px journal and connection views fit without page overflow; mobile navigation remains labelled",
+    "Transcript text is escaped rather than interpreted as HTML",
+    "Confirmed name and spoken email automatically create a New enquiry from an authenticated fixture report",
+    "Complete brief and normalized contact are visible in the linked enquiry drawer",
+    "Preparing a call only opens a separate confirmation with the exact number",
+    "Explicit checkbox gates the mocked dial action; unknown outcome is visible and cannot become a lead",
+    "No browser exceptions, console errors or failed HTTP responses"
+  ],
+  "real_calls_placed": 0,
+  "provider_requests": "mocked",
+  "errors": [],
+  "httpErrors": []
+}

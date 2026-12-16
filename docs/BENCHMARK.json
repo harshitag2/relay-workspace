@@ -1,0 +1,33 @@
+{
+  "kind": "synthetic capacity smoke test",
+  "python": "3.11.9",
+  "records": 1000,
+  "ranking_ms": 82.91,
+  "searches": [
+    {
+      "query": "Studo 0012",
+      "milliseconds": 453.82,
+      "result_count": 1000
+    },
+    {
+      "query": "contact450@example.com",
+      "milliseconds": 1.8,
+      "result_count": 1
+    },
+    {
+      "query": "service:Website min:40000",
+      "milliseconds": 222.11,
+      "result_count": 1000
+    },
+    {
+      "query": "Ravi Aaaa",
+      "milliseconds": 400.1,
+      "result_count": 1000
+    }
+  ],
+  "identity_resolution_ms": 689.12,
+  "identity_records_checked": 500,
+  "candidate_pairs_checked": 5000,
+  "identity_result_limit_exercised": true,
+  "interpretation": "Local single-run timings on deterministic fictional records. Not a production latency guarantee, accuracy metric, or comparison against vendor products."
+}

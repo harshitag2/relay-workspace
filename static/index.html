@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#183e32">
+  <meta name="description" content="Relay turns messy business enquiries into a clear, evidence-backed next step.">
+  <title>Relay — A little clarity. A better next step.</title>
+  <link rel="icon" href="/static/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/static/style.css">
+  <script src="/static/app.js" defer></script>
+</head>
+<body>
+  <aside class="sidebar">
+    <a class="brand" href="/" aria-label="Relay home"><span class="brand-icon">r<span>↗</span></span>relay<span class="brand-period">.</span></a>
+    <div class="workspace"><span class="workspace-icon">S</span><div>Studio workspace<small>Agency · local workspace</small></div><span class="workspace-dot"></span></div>
+    <div class="nav-label">WORKSPACE</div>
+    <nav aria-label="Main navigation">
+      <button class="nav-item active" data-view="inbox"><span data-icon="inbox"></span>Enquiry inbox<span id="nav-count" class="nav-count">0</span></button>
+      <button class="nav-item" data-view="pipeline"><span data-icon="columns"></span>Pipeline</button>
+      <button class="nav-item" data-view="insights"><span data-icon="chart"></span>Insights</button>
+      <button class="nav-item" data-view="playbook"><span data-icon="book"></span>How Relay thinks</button>
+    </nav>
+    <div class="sidebar-bottom">
+      <div class="side-note"><span class="tiny-star">✳</span><strong>More signal.<br>Less busywork.</strong><p>A clear next step for every conversation.</p><button id="load-demo" class="side-demo">Explore sample enquiries <span>↗</span></button></div>
+      <div class="local-status"><span></span>Local workspace <span data-icon="lock"></span></div>
+      <div class="profile"><span class="avatar profile-avatar">SA</span><div>Studio Admin<small>Workspace owner</small></div><span class="profile-settings">⌘</span></div>
+    </div>
+  </aside>
+  <div class="app-shell">
+    <header class="topbar"><div><span class="breadcrumb">Workspace</span><span class="slash">/</span><span id="breadcrumb-view">Enquiry inbox</span></div><div class="topbar-right"><span class="mode-indicator"><span></span>Review before action</span><a class="help-link" href="/docs" target="_blank" rel="noopener" aria-label="Open API documentation">API docs <span>↗</span></a></div></header>
+    <main id="main" tabindex="-1"></main>
+    <footer><span><span class="footer-mark">↗</span> A little clarity. A better next step.</span><span>Built for thoughtful follow-through.</span></footer>
+  </div>
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+  <dialog id="capture-dialog" class="capture-dialog" aria-labelledby="capture-title">
+    <form id="capture-form">
+      <div class="dialog-heading"><div><span class="eyebrow">A NEW CONVERSATION</span><h2 id="capture-title">Let’s find the next step.</h2></div><button type="button" class="icon-button" id="close-capture" aria-label="Close dialog">×</button></div>
+      <p class="muted">Paste an enquiry. Relay will organise the details and prepare a reply for your review.</p>
+      <label for="scenario">Or start with an example</label><select id="scenario"><option value="">Choose a demo scenario…</option></select>
+      <div class="form-grid"><div><label for="source">Source</label><select id="source"><option>Manual</option><option>Website</option><option>Email</option></select></div><div><label for="mode">Extraction</label><select id="mode"><option value="offline">Local rules · no API needed</option><option value="ai" id="ai-option">AI + rules</option></select></div></div>
+      <label for="enquiry-text">Original enquiry <span class="muted">· required</span></label><textarea id="enquiry-text" rows="7" minlength="10" maxlength="12000" placeholder="Hi, we’re looking for a website for our studio…" required></textarea>
+      <div class="form-meta"><label class="checkbox"><input id="simulate" type="checkbox">Demonstrate an AI outage</label><span id="char-count">0 / 12,000</span></div>
+      <p class="form-error" id="capture-error" role="alert" hidden></p>
+      <div class="dialog-footer"><span data-icon="lock"></span><small>Saved locally. Replies are never sent automatically.</small><button class="button primary" type="submit" id="capture-submit">Organise enquiry <span>↗</span></button></div>
+    </form>
+  </dialog>
+  <dialog id="lead-dialog" class="lead-dialog" aria-label="Enquiry details"><div id="lead-content"></div></dialog>
+</body>
+</html>

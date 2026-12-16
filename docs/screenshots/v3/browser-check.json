@@ -1,0 +1,37 @@
+{
+  "status": "passed",
+  "browser": "158.0.8127.108",
+  "checks": [
+    "Ranked work queue exposes fit, urgency, age and freshness",
+    "Identity linking is reviewed and preserves source records",
+    "Identity decision can be revised without merging data",
+    "BM25 and typo-tolerant search shows its match reasoning",
+    "Structured filters combine with retrieval",
+    "Global command search uses the new retrieval engine",
+    "Stale workflow preview is rejected atomically in the UI",
+    "Workflow edits are versioned and invalidate previews",
+    "Workflow applies an inspected snapshot and saves a run receipt",
+    "Custom workflow creation",
+    "Scoring sandbox previews impact without changing records",
+    "Policy publication preserves historical scores",
+    "Explicit rescoring preserves source and reply data",
+    "Custom sequence creation and enrolment",
+    "Sequence pause and resume",
+    "Task completion advances the snapshotted state machine",
+    "Sequence progress survives reload",
+    "All ten mobile views avoid horizontal page overflow",
+    "Self-hosted API explorer executes local GET and POST requests under CSP",
+    "Expected stale-preview conflict handled; no unexpected JavaScript or CSP errors"
+  ],
+  "screenshots": [
+    "intelligence.png",
+    "contact-quality.png",
+    "search.png",
+    "automation.png",
+    "policy.png",
+    "sequences.png",
+    "dark.png",
+    "mobile.png",
+    "api-explorer.png"
+  ]
+}

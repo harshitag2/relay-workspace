@@ -1,0 +1,40 @@
+{
+  "status": "passed",
+  "browser": "158.0.8127.108",
+  "checks": [
+    "Fictional sample workspace and idempotent seed",
+    "Priority filter",
+    "Search",
+    "Evidence highlights exact source quotation",
+    "Property changes preserve unsaved reply text",
+    "Human approval",
+    "Approved draft persists across reload",
+    "Changed wording invalidates approval",
+    "Keyboard command palette opens records",
+    "Grounded fact correction recalculates record",
+    "Internal notes persist in audit history",
+    "Provider outage recovery",
+    "Overdue follow-up completion",
+    "Atomic bulk update and version-safe undo",
+    "Drag-and-drop stage changes persist",
+    "CSV preview rejects invalid rows before import",
+    "CSV commit imports valid records",
+    "Repeated capture opens existing record",
+    "Evaluation lab exposes known limitations",
+    "Scoring playbook",
+    "Dark theme persists",
+    "All seven mobile views avoid horizontal overflow",
+    "HTML in customer text is escaped",
+    "Record deep link survives reload",
+    "No JavaScript or CSP errors"
+  ],
+  "screenshots": [
+    "overview.png",
+    "inbox.png",
+    "record.png",
+    "pipeline.png",
+    "import.png",
+    "dark.png",
+    "mobile.png"
+  ]
+}

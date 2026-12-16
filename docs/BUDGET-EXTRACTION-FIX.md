@@ -1,0 +1,11 @@
+# Budget suffix regression and verified intake
+
+The real browser transcript contained `My budget is 30,000 INR`. Local extraction previously required a currency prefix, so it omitted this budget even though the currency and amount were explicit. The original transcript was complete; the failure was in the parser.
+
+Extraction and qualification now share one INR grammar supporting currency before or after a numeric amount. It covers INR, the rupee sign, Rs./rupees, k/thousand/lakh units and numeric ranges. The fact preserves the original exact quotation (`30,000 INR`); normalization separately produces `30000` INR. Ranges retain the existing lower-bound convention. Bare numbers, phone numbers, foreign-currency values and currency-like letter fragments are not treated as INR. Fully written-out amounts such as `thirty thousand rupees` remain unsupported by the local rules.
+
+The [backend report](screenshots/v4/budget-suffix-backend.xml) records **122 passing tests**, including prefix-format regressions, suffix currencies, unit/range normalization, negative currency cases and a browser-report-to-enquiry integration case. The integration case verifies that the agent's suggested amount is excluded, the customer's amount is grounded, the score updates, and the reply asks only for genuinely missing contact information.
+
+The user explicitly authorized saving their real browser transcript. The live application flow was exercised in a separate headless browser against the existing local workspace: inspect the budget quotation, save the enquiry, inspect facts and draft in the drawer, reopen it, reload the deep link, repeat intake and verify the audit event. The resulting enquiry has source **Browser voice**, budget **INR 30,000**, timeline **4 weeks** and fit **80/100, High**. It remains in **New** with review required because the customer did not provide contact details. No name/contact was invented and no external message was sent.
+
+Exactly one enquiry was added. The original eight lead rows and the original call transcript were compared with a SQLite backup and remained unchanged. A repeated intake returned the existing enquiry without another review event. Live receipts, snapshots, screenshots and database backups stay under ignored `data/live-budget-qa/`; they are excluded from the submission archive along with credentials and call data.

@@ -1,0 +1,17 @@
+{
+  "passed": 9,
+  "checks": [
+    "Actual vendored SDK loads under CSP; opening the page starts no token, microphone or call",
+    "Explicit Start uses only the saved assistant ID with no system or first-message overrides",
+    "Live captions render customer text safely",
+    "End stops the SDK and links the matching completed call to its saved enquiry",
+    "Incomplete reports show missing details and retain journal review",
+    "A server-reported prompt mismatch prevents SDK call creation",
+    "Microphone failure is visible and does not automatically retry",
+    "390px layout fits without horizontal overflow",
+    "No unexpected browser exceptions or CSP errors"
+  ],
+  "real_calls_placed": 0,
+  "call_transport": "mocked",
+  "errors": []
+}

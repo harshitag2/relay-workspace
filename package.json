@@ -1,0 +1,21 @@
+{
+  "name": "relay-workspace",
+  "version": "4.0.0",
+  "private": true,
+  "description": "A local enquiry workspace with explainable intelligence and transactional workflows",
+  "scripts": {
+    "start": "python run.py",
+    "start:voice": "python run_voice.py",
+    "test": "python -m pytest -q",
+    "test:browser": "node scripts/enterprise-check.cjs",
+    "test:regression": "node scripts/workspace-check.cjs",
+    "test:voice": "node scripts/voice-check.cjs",
+    "build:voice": "node scripts/build_voice_sdk.cjs",
+    "benchmark": "python scripts/benchmark.py"
+  },
+  "devDependencies": {
+    "@vapi-ai/web": "3.1.1",
+    "esbuild": "0.27.3",
+    "playwright": "1.62.1"
+  }
+}

@@ -1,0 +1,11 @@
+"""Fictional enquiries. No real customer data or external messages."""
+SCENARIOS = [
+    {"key": "complete", "label": "Ready to qualify", "source": "Website", "text": "Hi, I'm Ananya Shah. Company: Studio Bloom\nWe need a Shopify ecommerce website for our handmade homeware brand. Budget is ₹80,000 and we'd like to launch in 4 weeks. We have about 60 products and need payment integration. Email: ananya@example.com"},
+    {"key": "automation", "label": "Automation opportunity", "source": "Email", "text": "Hi, my name is Rohan Mehta. Company: Fieldnote\nOur team manually copies enquiries into a spreadsheet. We need workflow automation to connect our forms with a CRM. Budget ₹50k. Can we get this ready in 3 weeks? rohan@example.com"},
+    {"key": "missing", "label": "Missing information", "source": "Manual", "text": "Hey! Can you build a website for my bakery? I want something clean with a menu and a way for people to enquire. Not sure where to start."},
+    {"key": "budget", "label": "Budget mismatch", "source": "Website", "text": "Hi, I'm Kabir Sethi. Company: Loop Fitness\nLooking for a website with a class timetable. Budget ₹8,000. Need it in 2 weeks. Email kabir@example.com"},
+    {"key": "assistant", "label": "AI assistant", "source": "Email", "text": "My name is Meera Rao. Company: Paperlane\nWe want an AI assistant that answers questions from our product catalogue. Budget INR 60,000. Timeline 6 weeks. Please reach me at meera@example.com."},
+    {"key": "outage", "label": "AI outage recovery", "source": "Website", "text": "Hi, I'm Dev Patel. Company: Northstar\nWe need SEO help for our local services website. Our budget is ₹25,000. We'd like to start next month. Contact dev@example.com", "simulate_failure": True},
+    {"key": "unclear", "label": "Unclear service", "source": "Manual", "text": "Hello, I am Tara Singh. Company: Sunday Supply\nWe are exploring ways to grow the business. Can someone explain your options? Email tara@example.com"},
+    {"key": "range", "label": "Budget range", "source": "Email", "text": "Hi, I'm Arjun Nair. Company: Common Ground\nNeed a web app to manage workshop registrations. Budget ₹30-50k. Hoping to finish in 8 weeks. arjun@example.com"},
+]

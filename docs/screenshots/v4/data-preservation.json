@@ -1,0 +1,81 @@
+{
+  "before": {
+    "enrollments": {
+      "rows": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "events": {
+      "rows": 19,
+      "sha256": "26b1e67b22a9d460c18c3207ebf3fb62510b20476c43bcd24319f395f3e6331c"
+    },
+    "identity_decisions": {
+      "rows": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "leads": {
+      "rows": 8,
+      "sha256": "5c51f710cadc827fffbe3dc9d00f7dc845bd4afa49b194b07ec595e7f170b754"
+    },
+    "policies": {
+      "rows": 1,
+      "sha256": "8ec6051ce3c31c5346f2e4e48390b3c15041d11ce0407b36e1a88b9c04857f2a"
+    },
+    "sequence_templates": {
+      "rows": 2,
+      "sha256": "d63f84a9610dd20111709428d44292a30678ea15f6ace792606f3a023701748d"
+    },
+    "workflow_previews": {
+      "rows": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "workflow_runs": {
+      "rows": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "workflows": {
+      "rows": 2,
+      "sha256": "3a54d7f8a0f76977c2dc820475e6bff00dae4eec307381eb7911fda297b6b362"
+    }
+  },
+  "backup_created": true,
+  "status": "passed",
+  "after": {
+    "enrollments": {
+      "rows": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "events": {
+      "rows": 19,
+      "sha256": "26b1e67b22a9d460c18c3207ebf3fb62510b20476c43bcd24319f395f3e6331c"
+    },
+    "identity_decisions": {
+      "rows": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "leads": {
+      "rows": 8,
+      "sha256": "5c51f710cadc827fffbe3dc9d00f7dc845bd4afa49b194b07ec595e7f170b754"
+    },
+    "policies": {
+      "rows": 1,
+      "sha256": "8ec6051ce3c31c5346f2e4e48390b3c15041d11ce0407b36e1a88b9c04857f2a"
+    },
+    "sequence_templates": {
+      "rows": 2,
+      "sha256": "d63f84a9610dd20111709428d44292a30678ea15f6ace792606f3a023701748d"
+    },
+    "workflow_previews": {
+      "rows": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "workflow_runs": {
+      "rows": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "workflows": {
+      "rows": 2,
+      "sha256": "3a54d7f8a0f76977c2dc820475e6bff00dae4eec307381eb7911fda297b6b362"
+    }
+  },
+  "release": "4.0.0"
+}

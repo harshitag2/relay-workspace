@@ -1,0 +1,29 @@
+{
+  "status": "passed",
+  "browser": "158.0.8127.108",
+  "checks": [
+    "demo seed",
+    "search",
+    "priority filter",
+    "fact evidence",
+    "fact correction and rescoring",
+    "reply approval",
+    "stage change",
+    "reload persistence",
+    "audit events",
+    "outage recovery",
+    "duplicate capture",
+    "pipeline",
+    "insights",
+    "playbook",
+    "mobile overflow",
+    "HTML escaping",
+    "no JavaScript or CSP errors"
+  ],
+  "screenshots": [
+    "inbox.png",
+    "lead-details.png",
+    "pipeline.png",
+    "mobile.png"
+  ]
+}
