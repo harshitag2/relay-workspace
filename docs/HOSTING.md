@@ -21,6 +21,8 @@ The Render-provided `RENDER_EXTERNAL_URL` supplies the canonical HTTPS origin. F
 
 ## Voice cutover after the web deployment
 
+The live service has since completed the [encrypted cloud voice connection](CLOUD-VOICE.md). The steps below remain available for manual setup or recovery; do not overwrite a working connection unnecessarily.
+
 Voice controls remain disabled until the cloud runtime has `VAPI_API_KEY` and `VAPI_ASSISTANT_ID`. Enter secrets directly in Render's Environment page, then deploy those changes. Never put a private key in client code, a repository or a chat message.
 
 Set a fresh `VAPI_WEBHOOK_SECRET` of at least 32 characters. In Vapi, configure the saved assistant's authenticated server URL as `https://YOUR-HOST/vapi/webhook`, using a custom bearer credential with exactly that secret. Verify both unauthorized rejection and an authenticated diagnostic event before testing real audio. Changing the assistant's receiver moves future reports to the cloud database; it does not import old local reports. Keep the local receiver until the cloud configuration has been read back and verified.

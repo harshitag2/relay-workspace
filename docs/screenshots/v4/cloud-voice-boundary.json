@@ -1,0 +1,15 @@
+{
+  "passed": 7,
+  "checks": {
+    "health": 200,
+    "anonymous_receiver": 401,
+    "wrong_bearer": 401,
+    "wrong_assistant": 403,
+    "unsupported_call_type": 422,
+    "authenticated_ignored_probe": 200,
+    "anonymous_voice_session": 401
+  },
+  "transport_key_id": "6bcf0002523f9699720e606c57b38dfab05ca6d4cbc18446be3965596149bcfb",
+  "real_calls_placed": 0,
+  "call_records_created_by_probes": 0
+}
