@@ -2,7 +2,7 @@
 
 ### The enquiry workspace for independent teams.
 
-For an HTTPS deployment with a private workspace and persistent SQLite storage, use [the hosting guide](docs/HOSTING.md) and `render.yaml`. `python run_hosted.py` adds sign-in and serves the voice receiver on the same instance. The original `run.py` remains local-only.
+For a free HTTPS demo with a private workspace and a separate Postgres database, use [the hosting guide](docs/HOSTING.md) and `render.yaml`. The free database expires after 30 days. `python run_hosted.py` adds sign-in and serves the voice receiver on the same instance. The original `run.py` remains local-only with SQLite.
 
 Relay turns a small digital agency’s unstructured enquiries into grounded facts, an explained priority, and a reply a person can review. Version 4 adds a phone desk with a Vapi integration, authenticated call reports, customer-only evidence and explicitly approved outbound calls. It retains intelligence, typo-tolerant search, reviewed identity links, transactional workflows, versioned policies, task sequences, CSV intake, audit history and light/dark themes.
 

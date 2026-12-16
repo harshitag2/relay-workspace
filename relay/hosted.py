@@ -1,4 +1,4 @@
-"""Single-instance HTTPS deployment with a private operator workspace."""
+"""HTTPS deployment with a private operator workspace and shared database."""
 from collections import deque
 from contextlib import asynccontextmanager
 import hashlib
@@ -28,11 +28,11 @@ def create_hosted_app(db_path=None, public_url=None, password=None, session_secr
     parsed = urlsplit(origin)
     password = password or os.getenv('RELAY_OPERATOR_PASSWORD', '')
     secret = session_secret or os.getenv('RELAY_SESSION_SECRET', '')
-    db_path = db_path or os.getenv('RELAY_DB')
+    db_path = db_path or os.getenv('DATABASE_URL') or os.getenv('RELAY_DB')
     if parsed.scheme != 'https' or not parsed.hostname or parsed.path or parsed.query or parsed.fragment or parsed.username:
         raise RuntimeError('Set a canonical HTTPS RELAY_PUBLIC_URL (or RENDER_EXTERNAL_URL).')
     if len(password) < 24 or len(secret) < 32 or not db_path:
-        raise RuntimeError('Hosted Relay requires a persistent RELAY_DB and strong operator/session secrets.')
+        raise RuntimeError('Hosted Relay requires DATABASE_URL or persistent RELAY_DB and strong operator/session secrets.')
     # Changing either secret also revokes previously issued sessions.
     signing_key = hmac.digest(secret.encode(), password.encode(), 'sha256')
     password_digest = hashlib.sha256(password.encode()).digest()

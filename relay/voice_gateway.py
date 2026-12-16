@@ -17,7 +17,7 @@ from .voice_intake import auto_capture_complete
 def create_gateway(db_path=None):
     @asynccontextmanager
     async def lifespan(app):
-        path = db_path or os.getenv("RELAY_DB", str(Path(__file__).resolve().parent.parent / "data" / "relay.db"))
+        path = db_path or os.getenv("DATABASE_URL") or os.getenv("RELAY_DB", str(Path(__file__).resolve().parent.parent / "data" / "relay.db"))
         store = Store(path)
         app.state.ledger = VoiceStore(store)
         app.state.enterprise = EnterpriseStore(store)

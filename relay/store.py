@@ -19,7 +19,9 @@ class Conflict(Exception):
 class Store:
     def __init__(self, path):
         self.path = str(path)
-        Path(path).parent.mkdir(parents=True, exist_ok=True)
+        self.postgres = self.path.startswith(('postgres://', 'postgresql://'))
+        if not self.postgres:
+            Path(path).parent.mkdir(parents=True, exist_ok=True)
         with self.connection() as db:
             db.executescript("""
                 PRAGMA journal_mode=WAL;
@@ -44,6 +46,11 @@ class Store:
 
     @contextmanager
     def connection(self):
+        if self.postgres:
+            from .postgres import connection
+            with connection(self.path) as db:
+                yield db
+            return
         db = sqlite3.connect(self.path, timeout=10)
         db.row_factory = sqlite3.Row
         db.execute("PRAGMA foreign_keys=ON")

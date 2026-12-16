@@ -4,7 +4,7 @@ from zipfile import ZIP_DEFLATED, ZipFile
 
 ROOT = Path(__file__).resolve().parent.parent
 OUTPUT = ROOT.parent / "Relay-Submission-v4.zip"
-ALLOWED = {"relay", "static", "tests", "scripts", "docs", "README.md", "requirements.txt", "package.json", "run.py", "run_voice.py", "run_hosted.py", "render.yaml", ".gitignore", ".env.example"}
+ALLOWED = {"relay", "static", "tests", "scripts", "docs", "README.md", "requirements.txt", "package.json", "pytest.ini", "run.py", "run_voice.py", "run_hosted.py", "render.yaml", ".gitignore", ".env.example"}
 EXCLUDED = {"__pycache__", ".pytest_cache", ".venv", "node_modules", ".env", "data"}
 
 if __name__ == "__main__":

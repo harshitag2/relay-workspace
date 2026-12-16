@@ -122,7 +122,7 @@ class Retry(BaseModel):
 def create_app(db_path=None, allowed_hosts=None):
     @asynccontextmanager
     async def lifespan(app):
-        app.state.store = Store(db_path or os.getenv("RELAY_DB", str(ROOT / "data" / "relay.db")))
+        app.state.store = Store(db_path or os.getenv("DATABASE_URL") or os.getenv("RELAY_DB", str(ROOT / "data" / "relay.db")))
         app.state.enterprise = EnterpriseStore(app.state.store)
         VoiceStore(app.state.store)
         yield

@@ -1,4 +1,4 @@
-"""Production entry point: one process shares one persistent SQLite disk."""
+"""HTTPS entry point: one process with Postgres or a persistent SQLite disk."""
 import os
 import uvicorn
 
